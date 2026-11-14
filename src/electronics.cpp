@@ -1,5 +1,14 @@
 #include <iostream>
+#include <cmath>
+#include <numbers>
+#include <stdexcept>
 #include "electronics.h"
+
+Electronics::Electronics(double f) : f_(f)
+{
+    if (!std::isfinite(f) || f <= 0)
+        throw std::invalid_argument("Frequency must be a finite positive number")
+}
 
 Resistor::Resistor(double tol) : tol_(tol)
 {
@@ -10,4 +19,12 @@ Resistor::Resistor(double tol) : tol_(tol)
 double Resistor::metric() const
 {
     return R_;
+}
+
+Capacitor::Capacitor(double f, bool polar) : Electronics(f), polar_(polar) {}
+
+double Capacitor::metric() const
+{
+    double omega = 2 * std::numbers::pi * f_;
+    return (double)1 / (omega * C_);
 }
