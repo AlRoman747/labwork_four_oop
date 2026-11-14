@@ -3,9 +3,10 @@
 class Electronics
 {
 protected:
-    double f_;
+    double f_ = 50;
 
 public:
+    Electronics() = default;
     explicit Electronics(double f);
     virtual double metric() const = 0;
     virtual ~Electronics() = default;
@@ -23,6 +24,7 @@ public:
     Resistor &operator=(Resistor &&other) noexcept = default;
     bool operator==(const Resistor &other) const = default;
     double metric() const override;
+    double tolerance() const;
 };
 
 class Capacitor : public Electronics
@@ -37,4 +39,5 @@ public:
     Capacitor &operator=(Capacitor &&other) noexcept = default;
     bool operator==(const Capacitor &other) const = default;
     double metric() const override;
+    bool isElectrolytic() const;
 };
