@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <compare>
 
 class Electronics
 {
@@ -15,6 +16,7 @@ public:
     virtual void print(std::ostream &out) const;
     friend std::istream &operator>>(std::istream &in, Electronics &item);
     friend std::ostream &operator<<(std::ostream &out, const Electronics &item);
+    explicit operator double() const;
     virtual ~Electronics() = default;
 };
 
@@ -34,6 +36,12 @@ public:
     double tolerance() const;
     void read(std::istream &in) override;
     void print(std::ostream &out) const override;
+    bool operator==(const Resistor &other) const;
+    bool operator!=(const Resistor &other) const;
+    bool operator<(const Resistor &other) const;
+    bool operator<=(const Resistor &other) const;
+    bool operator>(const Resistor &other) const;
+    bool operator>=(const Resistor &other) const;
 };
 
 class Capacitor : public Electronics
@@ -52,6 +60,12 @@ public:
     bool isElectrolytic() const;
     void read(std::istream &in) override;
     void print(std::ostream &out) const override;
+    bool operator==(const Capacitor &other) const;
+    bool operator!=(const Capacitor &other) const;
+    bool operator<(const Capacitor &other) const;
+    bool operator<=(const Capacitor &other) const;
+    bool operator>(const Capacitor &other) const;
+    bool operator>=(const Capacitor &other) const;
 };
 
 class Inductor : public Electronics
@@ -70,4 +84,10 @@ public:
     bool isAirCore() const;
     void read(std::istream &in) override;
     void print(std::ostream &out) const override;
+    bool operator==(const Inductor &other) const;
+    bool operator!=(const Inductor &other) const;
+    bool operator<(const Inductor &other) const;
+    bool operator<=(const Inductor &other) const;
+    bool operator>(const Inductor &other) const;
+    bool operator>=(const Inductor &other) const;
 };
