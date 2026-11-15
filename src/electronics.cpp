@@ -4,10 +4,33 @@
 #include <stdexcept>
 #include "electronics.h"
 
-Electronics::Electronics(double f) : f_(f)
+Electronics::Electronics(double f)
+{
+    setFreq(f);
+}
+
+void Electronics::setFreq(double f)
 {
     if (!std::isfinite(f) || f <= 0)
         throw std::invalid_argument("Frequency must be a finite positive number");
+    f_ = f;
+}
+
+void Electronics::print(std::ostream &out) const
+{
+    out << "f=" << f_ << "Hz ";
+}
+
+std::istream &operator>>(std::istream &in, Electronics &item)
+{
+    item.read(in);
+    return in;
+}
+
+std::ostream &operator<<(std::ostream &out, const Electronics &item)
+{
+    item.print(out);
+    return out;
 }
 
 Resistor::Resistor(double tol) : tol_(tol)
@@ -24,6 +47,17 @@ double Resistor::metric() const
 double Resistor::tolerance() const
 {
     return tol_;
+}
+
+void Resistor::read(std::istream &in)
+{
+    double tol;
+    if (in >> tol)
+    {
+        double saved_f = f_;
+        *this = Resistor(tol);
+        f_ = saved_f;
+    }
 }
 
 void Resistor::print(std::ostream &out) const
@@ -44,6 +78,13 @@ bool Capacitor::isElectrolytic() const
     return polar_;
 }
 
+void Capacitor::read(std::istream &in)
+{
+    bool polar;
+    if (in >> polar)
+        *this = Capacitor(f_, polar);
+}
+
 void Capacitor::print(std::ostream &out) const
 {
     out << "Capacitor: C=" << C_ << "F polar=" << polar_ << ";\n";
@@ -60,6 +101,13 @@ double Inductor::metric() const
 bool Inductor::isAirCore() const
 {
     return air_core_;
+}
+
+void Inductor::read(std::istream &in)
+{
+    bool air_core;
+    if (in >> air_core)
+        *this = Inductor(f_, air_core);
 }
 
 void Inductor::print(std::ostream &out) const
