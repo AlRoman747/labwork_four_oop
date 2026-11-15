@@ -26,6 +26,11 @@ double Resistor::tolerance() const
     return tol_;
 }
 
+void Resistor::print(std::ostream &out) const
+{
+    out << "Resistor: R=" << R_ << " tol=" << tol_ << "%;\n";
+}
+
 Capacitor::Capacitor(double f, bool polar) : Electronics(f), polar_(polar) {}
 
 double Capacitor::metric() const
@@ -37,4 +42,27 @@ double Capacitor::metric() const
 bool Capacitor::isElectrolytic() const
 {
     return polar_;
+}
+
+void Capacitor::print(std::ostream &out) const
+{
+    out << "Capacitor: C=" << C_ << "F polar=" << polar_ << ";\n";
+}
+
+Inductor::Inductor(double f, bool air_core) : Electronics(f), air_core_(air_core) {}
+
+double Inductor::metric() const
+{
+    double omega = 2 * std::numbers::pi * f_;
+    return omega * L_;
+}
+
+bool Inductor::isAirCore() const
+{
+    return air_core_;
+}
+
+void Inductor::print(std::ostream &out) const
+{
+    out << "Inductor: L=" << L_ << "H air_core=" << air_core_ << ";\n";
 }

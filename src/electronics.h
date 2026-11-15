@@ -9,6 +9,8 @@ public:
     Electronics() = default;
     explicit Electronics(double f);
     virtual double metric() const = 0;
+    virtual void print(std::ostream &out) const;
+    friend std::ostream &operator<<(std::ostream &out, const Electronics &item);
     virtual ~Electronics() = default;
 };
 
@@ -25,6 +27,7 @@ public:
     bool operator==(const Resistor &other) const = default;
     double metric() const override;
     double tolerance() const;
+    void print(std::ostream &out) const override;
 };
 
 class Capacitor : public Electronics
@@ -40,4 +43,21 @@ public:
     bool operator==(const Capacitor &other) const = default;
     double metric() const override;
     bool isElectrolytic() const;
+    void print(std::ostream &out) const override;
+};
+
+class Inductor : public Electronics
+{
+private:
+    double L_ = 10;
+    bool air_core_;
+
+public:
+    explicit Inductor(double f, bool air_core);
+    Inductor(const Inductor &other) = default;
+    Inductor &operator=(Inductor &&other) noexcept = default;
+    bool operator==(const Inductor &other) const = default;
+    double metric() const override;
+    bool isAirCore() const;
+    void print(std::ostream &out) const override;
 };
