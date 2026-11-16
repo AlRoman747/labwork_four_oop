@@ -17,6 +17,7 @@ public:
     friend std::istream &operator>>(std::istream &in, Electronics &item);
     friend std::ostream &operator<<(std::ostream &out, const Electronics &item);
     explicit operator double() const;
+    bool operator==(const Electronics &other) const;
     virtual ~Electronics() = default;
 };
 
@@ -28,10 +29,9 @@ private:
 
 public:
     Resistor() = default;
-    explicit Resistor(double tol);
+    Resistor(double R, double tol);
     Resistor(const Resistor &other) = default;
     Resistor &operator=(Resistor &&other) noexcept = default;
-    bool operator==(const Resistor &other) const = default;
     double metric() const override;
     double tolerance() const;
     void read(std::istream &in) override;
@@ -52,10 +52,9 @@ private:
 
 public:
     Capacitor() = default;
-    explicit Capacitor(double f, bool polar);
+    Capacitor(double f, double C, bool polar);
     Capacitor(const Capacitor &other) = default;
     Capacitor &operator=(Capacitor &&other) noexcept = default;
-    bool operator==(const Capacitor &other) const = default;
     double metric() const override;
     bool isElectrolytic() const;
     void read(std::istream &in) override;
@@ -76,10 +75,9 @@ private:
 
 public:
     Inductor() = default;
-    explicit Inductor(double f, bool air_core);
+    explicit Inductor(double f, double L, bool air_core);
     Inductor(const Inductor &other) = default;
     Inductor &operator=(Inductor &&other) noexcept = default;
-    bool operator==(const Inductor &other) const = default;
     double metric() const override;
     bool isAirCore() const;
     void read(std::istream &in) override;

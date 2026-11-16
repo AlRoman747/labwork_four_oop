@@ -1,10 +1,54 @@
 #include <iostream>
+#include <stdexcept>
+#include <utility>
+#include <algorithm>
 #include "electronics.h"
 #include "electronics_collection.h"
 
-void ElectronicsCollection::add(Electronics *item) { items_.push_back(item); }
+ElectronicsCollection &ElectronicsCollection::operator=(ElectronicsCollection &&other) noexcept
+{
+    if (this != &other)
+    {
+        clear();
+        items_ = std::move(other.items_);
+        other.items_.clear();
+    }
+    return *this;
+}
+
+void ElectronicsCollection::add(Electronics *item)
+{
+    if (item == nullptr)
+        throw std::invalid_argument("item is nullptr");
+    if (std::find(items_.begin(), items_.end(), item) != items_.end())
+        throw std::invalid_argument("item is already in collection");
+    items_.push_back(item);
+}
 
 size_t ElectronicsCollection::size() const { return items_.size(); }
+
+double ElectronicsCollection::totalMetric() const
+{
+    double sum = 0;
+    for (const Electronics *item : items_)
+        sum += item->metric();
+    return sum;
+}
+
+TypeCount ElectronicsCollection::countByType() const
+{
+    TypeCount count;
+    for (const Electronics *item : items_)
+    {
+        if (dynamic_cast<const Resistor *>(item))
+            ++count.resistors;
+        else if (dynamic_cast<const Capacitor *>(item))
+            ++count.capacitors;
+        else if (dynamic_cast<const Inductor *>(item))
+            ++count.inductors;
+    }
+    return count;
+}
 
 bool ElectronicsCollection::search(Electronics *item) const
 {
@@ -48,9 +92,11 @@ bool ElectronicsCollection::search(Electronics *item) const
 
 void ElectronicsCollection::remove(Electronics *item)
 {
-    if (!search(item))
+    const auto it = std::find(items_.begin(), items_.end(), item);
+    if (it == items_.end())
         throw std::out_of_range("object not in collection");
-    std::erase(items_, item);
+    delete *it;
+    items_.erase(it);
 }
 
 void ElectronicsCollection::clear()
@@ -67,6 +113,19 @@ void ElectronicsCollection::printAll(std::ostream &out) const
     for (const Electronics *item : items_)
     {
         out << *item;
+    }
+}
+
+void ElectronicsCollection::inspectSpecific(std::ostream &out) const
+{
+    for (const Electronics *item : items_)
+    {
+        if (const auto *res = dynamic_cast<const Resistor *>(item))
+            out << "Resistor tolerance: " << res->tolerance() << "%\n";
+        else if (const auto *cap = dynamic_cast<const Capacitor *>(item))
+            out << "Capacitor electrolytic: " << (cap->isElectrolytic() ? "Yes" : "No") << "\n";
+        else if (const auto *ind = dynamic_cast<const Inductor *>(item))
+            out << "Inductor air core: " << (ind->isAirCore() ? "Yes" : "No") << "\n";
     }
 }
 
