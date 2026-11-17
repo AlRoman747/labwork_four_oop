@@ -52,7 +52,7 @@ private:
 
 public:
     Capacitor() = default;
-    Capacitor(double f, double C, bool polar);
+    Capacitor(double C, double f, bool polar);
     Capacitor(const Capacitor &other) = default;
     Capacitor &operator=(Capacitor &&other) noexcept = default;
     double metric() const override;
@@ -75,7 +75,7 @@ private:
 
 public:
     Inductor() = default;
-    explicit Inductor(double f, double L, bool air_core);
+    Inductor(double L, double f, bool air_core);
     Inductor(const Inductor &other) = default;
     Inductor &operator=(Inductor &&other) noexcept = default;
     double metric() const override;

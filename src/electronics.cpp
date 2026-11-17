@@ -79,7 +79,7 @@ bool Resistor::operator>(const Resistor &other) const { return other < *this; }
 bool Resistor::operator<=(const Resistor &other) const { return !(other < *this); }
 bool Resistor::operator>=(const Resistor &other) const { return !(*this < other); }
 
-Capacitor::Capacitor(double f, double C, bool polar) : Electronics(f), C_(C), polar_(polar)
+Capacitor::Capacitor(double C, double f, bool polar) : Electronics(f), C_(C), polar_(polar)
 {
     if (!std::isfinite(C) || C <= 0.0)
         throw std::invalid_argument("Capacity must be a finite positive number");
@@ -117,7 +117,7 @@ bool Capacitor::operator>(const Capacitor &other) const { return other < *this; 
 bool Capacitor::operator<=(const Capacitor &other) const { return !(other < *this); }
 bool Capacitor::operator>=(const Capacitor &other) const { return !(*this < other); }
 
-Inductor::Inductor(double f, double L, bool air_core) : Electronics(f), L_(L), air_core_(air_core)
+Inductor::Inductor(double L, double f, bool air_core) : Electronics(f), L_(L), air_core_(air_core)
 {
     if (!std::isfinite(L) || L <= 0.0)
         throw std::invalid_argument("Inductance must be a finite positive number");
